@@ -32,12 +32,15 @@ EOF
         }
 
         stage('Build & Deploy') {
-            steps {
-                sh '''
-                cd $APP_DIR
-                docker compose up -d --build
-                '''
-            }
-        }
+    	    steps {
+        sh '''
+        cd $APP_DIR
+
+        docker compose down || true
+
+        docker compose up -d --build
+        '''
+    	    }
+	}
     }
 }
