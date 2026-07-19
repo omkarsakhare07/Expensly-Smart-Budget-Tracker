@@ -1,0 +1,51 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    restart: always
+
+    ports:
+      - "27017:27017"
+
+    volumes:
+      - mongo-data:/data/db
+
+    networks:
+      - expensly-network
+
+  backend:
+    build: ./backend
+    container_name: expensly-backend
+    restart: always
+
+    env_file:
+      - ./backend/.env
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    depends_on:
+      - mongodb
+
+    networks:
+      - expensly-network
+
+  frontend:
+    build: ./frontend
+    container_name: expensly-frontend
+    restart: always
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+    networks:
+      - expensly-network
+
+volumes:
+  mongo-data:
+
+networks:
+  expensly-network:
