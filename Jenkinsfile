@@ -2,45 +2,34 @@ pipeline {
     agent any
 
     environment {
-        PORT = credentials('PORT')
-        MONGODB_URI = credentials('MONGODB_URI')
-        JWT_SECRET = credentials('JWT_SECRET')
-        APP_DIR = '/opt/expensly'
+        APP_DIR = "/opt/expensly"
     }
 
     stages {
 
-        stage('Update Repository') {
+        stage('Deploy') {
             steps {
-                sh '''
-                cd $APP_DIR
-                git pull origin main
-                '''
-            }
-        }
+                withCredentials([
+                    string(credentialsId: 'PORT', variable: 'PORT'),
+                    string(credentialsId: 'MONGODB_URI', variable: 'MONGODB_URI'),
+                    string(credentialsId: 'JWT_SECRET', variable: 'JWT_SECRET')
+                ]) {
 
-        stage('Create .env') {
-            steps {
-                sh '''
-                cat > $APP_DIR/backend/.env <<EOF
+                    sh '''
+                    cd $APP_DIR
+
+                    git pull origin main
+
+                    cat > backend/.env <<EOF
 PORT=$PORT
 MONGODB_URI=$MONGODB_URI
 JWT_SECRET=$JWT_SECRET
 EOF
-                '''
+
+                    docker compose up -d --build
+                    '''
+                }
             }
         }
-
-        stage('Build & Deploy') {
-    	    steps {
-        sh '''
-        cd $APP_DIR
-
-        docker compose down || true
-
-        docker compose up -d --build
-        '''
-    	    }
-	}
     }
 }
