@@ -1,10 +1,23 @@
 pipeline {
     agent any
 
+    environment {
+        PORT = credentials('PORT')
+        MONGODB_URI = credentials('MONGODB_URI')
+        JWT_SECRET = credentials('JWT_SECRET')
+    }
+
     stages {
-        stage('Clone Verification') {
+
+        stage('Create .env') {
             steps {
-                echo 'Repository cloned successfully.'
+                sh '''
+                cat > backend/.env <<EOF
+PORT=$PORT
+MONGODB_URI=$MONGODB_URI
+JWT_SECRET=$JWT_SECRET
+EOF
+                '''
             }
         }
 
