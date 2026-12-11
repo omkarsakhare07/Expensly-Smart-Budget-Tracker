@@ -1,296 +1,242 @@
-# Expensly - Smart Budget Tracker
+# 🚀 Expensly – Smart Budget Tracker
 
-## ⚠️ Project Note
+A full-stack personal finance management application deployed using DevOps practices and cloud technologies.
 
-This application was originally developed by my friend.
-DevOps Implementation: Omkar Sakhare
+## 👨‍💻 Project Overview
 
-I have used this project to implement DevOps practices such as:
-- Docker containerization
-- AWS EC2 deployment
-- CI/CD pipeline using Jenkins
-- Kubernetes
-- Monitoring 
+Expensly is a smart budget tracking application that helps users manage their income, expenses, monthly budgets and savings goals.
 
+**DevOps Implementation: Omkar Sakhare**
 
-
-A full-stack personal finance management application built with vanilla JavaScript, HTML5, CSS3 (frontend) and Node.js, Express, MongoDB (backend).
-
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
-
-## 🌟 Features
-
-### 🔐 Authentication System
-- Secure user registration and login
-- JWT-based authentication
-- Password encryption with bcryptjs
-- Session management
-- Demo account for testing
-
-### 💰 Financial Management
-- Add and track income transactions
-- Record expense transactions
-- Categorize transactions (Food, Rent, Travel, etc.)
-- Real-time balance calculation
-- Transaction history with search and filtering
-- Delete transactions with confirmation
-
-### 📊 Analytics & Visualizations
-- Financial overview dashboard
-- Interactive pie chart for expense categories
-- Line chart for monthly spending trends
-- Real-time data updates using Chart.js
-- Visual budget progress indicators
-
-### 🎯 Budget Management
-- Set monthly budget limits by category
-- Visual progress bars showing budget utilization
-- Smart budget alerts and warnings
-- Overspending notifications
-- Track budget vs. actual spending
-
-### 💡 Savings Goals
-- Create and track multiple savings goals
-- Visual progress indicators with percentages
-- Goal deadlines and target amounts
-- Update progress functionality
-- Circular progress visualization
-
-### 🎨 Modern UI/UX
-- Clean, responsive design
-- Dark mode toggle with persistent preference
-- Mobile-friendly interface
-- Smooth animations and transitions
-- Toast notifications for user feedback
-- Accessible design with proper contrast
+I worked on implementing DevOps practices to containerize, deploy and automate the application.
 
 ## 🛠️ Technologies Used
 
-### Frontend
-- **HTML5** - Semantic markup
-- **CSS3** - Custom styles with CSS variables for theming
-- **JavaScript (ES6+)** - Client-side logic and API integration
-- **Chart.js** - Data visualization
-- **Font Awesome** - Icons
+| Category | Technologies |
+|---|---|
+| Cloud | AWS EC2 |
+| Containerization | Docker, Docker Compose |
+| CI/CD | Jenkins |
+| Web Server | Nginx |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Version Control | Git, GitHub |
+| Operating System | Ubuntu Linux |
 
-### Backend
-- **Node.js** - Runtime environment
-- **Express.js 5.x** - Web framework
-- **MongoDB** - Database
-- **Mongoose** - ODM for MongoDB
-- **JWT** - Token-based authentication
-- **bcryptjs** - Password hashing
-- **dotenv** - Environment configuration
-- **CORS** - Cross-origin resource sharing
+## ✨ Application Features
 
-### Development Tools
-- **Nodemon** - Auto-restart during development
-- **Live Server** - Frontend development server
+- User Registration and Login
+- Income and Expense Tracking
+- Monthly Budget Management
+- Savings Goals Management
+- Financial Dashboard
+- Expense Analytics and Charts
+- Transaction History
+- Dark Mode
+- Responsive User Interface
 
-## 📁 Project Structure
+## ⚙️ DevOps Implementation
 
+### 1. AWS EC2 Deployment
+- Launched an Ubuntu EC2 instance.
+- Configured the required environment.
+- Deployed the application on AWS EC2.
+
+### 2. Docker Containerization
+- Created Dockerfiles for frontend and backend.
+- Containerized the application.
+- Used Docker Compose to manage multiple containers.
+
+### 3. Multi-Container Architecture
+
+The application runs using three main containers:
+
+- **Frontend:** Serves the application.
+- **Backend:** Handles API requests and application logic.
+- **MongoDB:** Stores application data.
+
+### 4. Nginx Reverse Proxy
+- Configured Nginx as a reverse proxy.
+- Managed communication between frontend and backend.
+- Used Nginx to handle incoming application requests.
+
+### 5. Jenkins CI/CD Pipeline
+- Configured Jenkins for automated deployment.
+- Integrated GitHub with Jenkins.
+- Used GitHub webhook to trigger deployment.
+- Configured Jenkins credentials for environment variables.
+- Used Docker Compose to rebuild and restart containers.
+
+### 6. Docker Volumes and Networking
+- Created a Docker network for container communication.
+- Used Docker volumes for MongoDB persistent storage.
+- Connected frontend, backend and database containers.
+
+## 🏗️ Application Architecture
+
+```text
+                  Users
+                    |
+                    |
+                 Internet
+                    |
+                    |
+                AWS EC2
+                    |
+                    |
+                  Nginx
+               (Reverse Proxy)
+                    |
+                    |
+              Docker Compose
+                    |
+          +---------+---------+
+          |         |         |
+          |         |         |
+       Frontend  Backend   MongoDB
+       Container Container Container
+          |         |         |
+          +---------+---------+
+                    |
+               Docker Network
+                    |
+               Docker Volume
+              (MongoDB Data)
+
+
+              CI/CD Pipeline
+
+                  GitHub
+                    |
+                 Webhook
+                    |
+                 Jenkins
+                    |
+              Git Pull Code
+                    |
+             Docker Compose
+                    |
+              Application
+                Updated
 ```
-expensly/
+
+## 📂 Project Structure
+
+```text
+Expensly-Smart-Budget-Tracker/
+│
 ├── backend/
 │   ├── models/
-│   │   ├── User.js           # User schema
-│   │   ├── Transaction.js    # Transaction schema
-│   │   ├── Budget.js         # Budget schema
-│   │   └── SavingsGoal.js    # Savings goal schema
 │   ├── routes/
-│   │   ├── auth.js           # Authentication routes
-│   │   ├── transactions.js   # Transaction CRUD routes
-│   │   ├── budgets.js        # Budget management routes
-│   │   └── savings.js        # Savings goal routes
 │   ├── middleware/
-│   │   └── auth.js           # JWT authentication middleware
-│   └── server.js             # Express server setup
+│   ├── Dockerfile
+│   ├── package.json
+│   └── server.js
+│
 ├── frontend/
-│   ├── index.html            # Main HTML structure
-│   ├── style.css             # Styles and responsive design
-│   └── app.js                # Client-side JavaScript
-├── .env                      # Environment variables
-├── package.json              # Dependencies and scripts
-└── README.md                 # Project documentation
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+├── docker-compose.yml
+├── Jenkinsfile
+├── .gitignore
+└── README.md
 ```
 
-## 🚀 Setup Instructions
+## 🚀 Run the Project Locally
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- MongoDB (local installation or MongoDB Atlas account)
-- Modern web browser
 
-### Installation
+- Docker
+- Docker Compose
+- Git
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/expensly-budget-tracker.git
-   cd expensly-budget-tracker
-   ```
+### Step 1: Clone Repository
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/omkarsakhare07/Expensly-Smart-Budget-Tracker.git
+```
 
-3. **Configure environment variables**
-   
-   Create a `.env` file in the root directory:
-   ```env
-   MONGODB_URI=mongodb://localhost:27017/expensly
-   # OR for MongoDB Atlas:
-   # MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/expensly?retryWrites=true&w=majority
-   
-   JWT_SECRET=your-secret-key-change-this-in-production
-   PORT=5000
-   ```
+### Step 2: Navigate to Project
 
-4. **Start MongoDB** (if using local installation)
-   ```bash
-   mongod
-   ```
+```bash
+cd Expensly-Smart-Budget-Tracker
+```
 
-5. **Run the application**
-   
-   **Development mode** (with auto-restart):
-   ```bash
-   npm run dev
-   ```
-   
-   **Production mode**:
-   ```bash
-   npm start
-   ```
+### Step 3: Configure Environment Variables
 
-6. **Access the application**
-   - Frontend: Open `frontend/index.html` in your browser
-   - Or use a local server: `npx serve frontend`
-   - API: `http://localhost:5000`
+Create the required environment file inside the backend directory.
 
-## 🔑 Demo Account
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-For testing purposes, use the demo account:
-- **Email**: `demo@expensly.com`
-- **Password**: `demo123`
+### Step 4: Start Application
 
-## 📡 API Endpoints
+```bash
+docker compose up -d --build
+```
 
-### Authentication
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Login user
+### Step 5: Check Running Containers
 
-### Transactions
-- `GET /api/transactions` - Get all user transactions
-- `POST /api/transactions` - Create new transaction
-- `DELETE /api/transactions/:id` - Delete transaction
+```bash
+docker ps
+```
 
-### Budgets
-- `GET /api/budgets` - Get all user budgets
-- `POST /api/budgets` - Create/update budget
-- `DELETE /api/budgets/:id` - Delete budget
+### Step 6: Access Application
 
-### Savings Goals
-- `GET /api/savings` - Get all user savings goals
-- `POST /api/savings` - Create new savings goal
-- `PUT /api/savings/:id` - Update savings goal
-- `DELETE /api/savings/:id` - Delete savings goal
+```text
+http://localhost:3000
+```
 
-## 🎯 Key Features in Detail
+## 🔄 CI/CD Workflow
 
-### Dashboard
-- Financial overview cards (Income, Expenses, Balance)
-- Interactive pie chart showing expense breakdown by category
-- Monthly trend line chart comparing income vs expenses
-- Recent transactions list with latest 5 entries
+The deployment process follows these steps:
 
-### Transaction Management
-- Add income with categories (Job, Freelance, Investment, Other)
-- Add expenses with categories (Food, Rent, Travel, Entertainment, Utilities, Other)
-- View all transactions with filtering by category and type
-- Delete transactions with confirmation dialog
+1. Developer pushes code to GitHub.
+2. GitHub webhook triggers Jenkins.
+3. Jenkins executes the deployment pipeline.
+4. Jenkins pulls the latest code.
+5. Required environment variables are configured using Jenkins credentials.
+6. Docker Compose rebuilds and starts the updated containers.
+7. The updated application becomes available.
 
-### Budget System
-- Set monthly budget limits per category
-- Visual progress bars with color coding (green → yellow → red)
-- Budget utilization percentages
-- Automatic alerts when approaching or exceeding limits
+## 🔐 Security & Configuration
 
-### Savings Goals
-- Create goals with target amounts and deadlines
-- Circular progress indicators
-- Update progress functionality
-- Track multiple goals simultaneously
-- Visual deadline reminders
+- Used Jenkins Credentials to manage sensitive environment variables.
+- Used environment files for application configuration.
+- Used JWT-based authentication.
+- Used bcryptjs for password hashing.
+- Used Docker networking for container communication.
 
-### Dark Mode
-- Toggle between light and dark themes
-- Persistent theme selection stored in localStorage
-- Automatic chart color updates
-- Smooth theme transitions
+**Note:** Never upload `.env` files, database passwords or secret keys to GitHub.
 
-## 🌐 Browser Compatibility
+## 🎯 What I Learned
 
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
+Through this project, I gained practical experience with:
 
-## 💾 Data Storage
+- AWS EC2 deployment.
+- Linux server administration.
+- Docker image creation and container management.
+- Docker Compose for multi-container applications.
+- Nginx reverse proxy configuration.
+- Jenkins CI/CD pipeline implementation.
+- GitHub webhook integration.
+- Docker networking and persistent volumes.
+- Troubleshooting deployment and container issues.
 
-The application uses MongoDB for persistent data storage:
-- **Users collection** - User accounts with encrypted passwords
-- **Transactions collection** - All income and expense records
-- **Budgets collection** - Budget settings per category
-- **Savings Goals collection** - User savings goals and progress
+## 👨‍💻 Developer
 
-## 🔒 Security Features
+**Omkar Sakhare**
 
-- Password hashing with bcryptjs
-- JWT token-based authentication
-- Protected API routes with middleware
-- Secure HTTP headers with CORS
-- Input validation and sanitization
+- GitHub: [omkarsakhare07](https://github.com/omkarsakhare07)
+- Project: [Expensly – Smart Budget Tracker](https://github.com/omkarsakhare07/Expensly-Smart-Budget-Tracker)
 
-## 📱 Responsive Design
+---
 
-- Mobile-first design approach
-- Breakpoints at 768px and 480px
-- Touch-friendly interface elements
-- Adaptive layouts for all screen sizes
-
-## 🚧 Future Enhancements
-
-- [ ] Export data to CSV/PDF
-- [ ] Recurring transactions
-- [ ] Multi-currency support
-- [ ] Budget recommendations using AI
-- [ ] Email notifications
-- [ ] Social features (family budgets)
-- [ ] Bank account integration
-- [ ] PWA features for offline access
-- [ ] Advanced analytics and reports
-
-## 🤝 Contributing
-
-Contributions are welcome! For production use, consider:
-- Implementing comprehensive error handling
-- Adding automated testing (Jest, Mocha)
-- Implementing data backup/restore
-- Adding rate limiting and security hardening
-- Improving accessibility (WCAG compliance)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👤 Author
-
-**Expensly Team**
-
-- LinkedIn: [www.linkedin.com/in/prajwal1320](https://www.linkedin.com/in/prajwal1320)
-- GitHub: [Prajwal7214](https://github.com/Prajwal7214)
-
-
-**Built with vanilla JavaScript, HTML5, CSS3, Node.js, Express, and MongoDB**
+⭐ If you find this project useful, feel free to explore the repository!
